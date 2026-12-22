@@ -1,8 +1,8 @@
-
-name: Build mod
+name: Build BaseFinder
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -10,23 +10,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 25
+          java-version: '25'
 
-      - name: Make gradlew executable
-        working-directory: basefinder
+      - name: Give Gradle permission
         run: chmod +x gradlew
 
-      - name: Build
-        working-directory: basefinder
+      - name: Build Minecraft mod
         run: ./gradlew build
 
-      - name: Upload jar
+      - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: basefinder-jar
-          path: basefinder/build/libs/*.jar
+          name: BaseFinder-Mod
+          path: build/libs/*.jar
