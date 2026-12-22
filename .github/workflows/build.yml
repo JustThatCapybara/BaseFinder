@@ -9,6 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: BaseFinder-main/basefinder
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,14 +23,14 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Give Gradle permission
+      - name: Make Gradle executable
         run: chmod +x gradlew
 
-      - name: Build Minecraft mod
+      - name: Build mod
         run: ./gradlew build
 
-      - name: Upload mod JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: BaseFinder-Mod
-          path: build/libs/*.jar
+          path: BaseFinder-main/basefinder/build/libs/*.jar
