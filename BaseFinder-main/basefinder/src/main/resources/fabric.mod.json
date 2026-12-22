@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "basefinder",
+  "version": "${version}",
+  "name": "Base Finder",
+  "description": "Scans loaded chunks for chests and valuable blocks, shows BASE FOUND with chunk and block info, draws a purple line to it, and guesses if the base was raided.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.basefinder.BaseFinderMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
